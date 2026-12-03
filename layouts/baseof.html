@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="icon" href="{{ site.Params.favicon }}">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap-grid.min.css">
+  <link rel="stylesheet" href="/vendor/font-awesome/css/font-awesome.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{- end }}
+</head>
+{{- $sidebar := partial "sidebar.html" . | strings.TrimSpace }}
+<body class="lang-{{ site.Language.Lang }}{{ with .Section }} section-{{ . }}{{ end }}{{ if .IsHome }} front{{ end }}">
+  {{ partial "header.html" . }}
+  <div id="content-wrapper">
+    <div class="container-site columns{{ if $sidebar }} has-sidebar-first{{ end }}{{ if .IsHome }} has-sidebar-second{{ end }}">
+      {{- with $sidebar }}
+      <aside class="sidebar-first">{{ . | safeHTML }}</aside>
+      {{- end }}
+      <main id="main-content">
+        {{ block "main" . }}{{ end }}
+      </main>
+      {{- if .IsHome }}
+      <aside class="sidebar-second">{{ partial "news-block.html" . }}</aside>
+      {{- end }}
+    </div>
+  </div>
+  {{ partial "footer.html" . }}
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>

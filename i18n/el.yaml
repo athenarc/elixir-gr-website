@@ -1,0 +1,39 @@
+# Interface text (Greek). Same keys as en.yaml.
+menu_about: Σχετικά
+menu_services: Υπηρεσίες
+menu_pilot: Πιλοτικές Δράσεις
+news: Νέα
+more_news: Περισσότερα νέα
+read_more: Περισσότερα
+toggle_menu: Μενού
+service_name: Όνομα Υπηρεσίας
+tool_name: Όνομα Εργαλείου
+service_type: Τύπος Υπηρεσίας
+institution: Ίδρυμα
+search_by_name: Αναζήτηση βάσει Ονόματος
+filter_by_tag: Φιλτράρισμα βάσει Ετικέτας
+filter_by_institution: Φιλτράρισμα βάσει Ιδρύματος
+any: "- Όλα -"
+no_results: Δεν βρέθηκαν αποτελέσματα.
+field_description: Περιγραφή
+url: Σύνδεσμος
+tags: Ετικέτες
+link: Σύνδεσμος
+scientific_representative: Επιστημονικός Υπεύθυνος
+services_offered: Υπηρεσίες που προσφέρονται
+date: Ημερομηνία
+location: Τοποθεσία
+category: Κατηγορία
+target_audience: Απευθύνεται σε
+event_type: Τύπος εκδήλωσης
+offered_greek: Από ελληνικούς φορείς
+offered_europe: Από το ELIXIR Europe
+nothing_listed: Δεν υπάρχουν στοιχεία προς εμφάνιση.
+partners_universities: Πανεπιστήμια
+partners_research: Ερευνητικά Κέντρα
+partners_special: Τεχνολογικοί Οργανισμοί
+partners_societies: Κοινότητες & Εταιρείες
+cofunded: Με τη συγχρηματοδότηση της Ελλάδας και της Ευρωπαϊκής Ένωσης
+not_found_title: Η σελίδα δεν βρέθηκε
+not_found_text: Η σελίδα που αναζητάτε δεν υπάρχει ή έχει μετακινηθεί.
+back_home: Μετάβαση στην αρχική σελίδα

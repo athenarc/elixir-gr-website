@@ -1,0 +1,11 @@
+{{- /* Standard page: title, body, then any listing blocks named in front matter. */ -}}
+<h1 id="page-title">{{ .Title }}</h1>
+{{- with .Params.images }}
+<div class="page-images">{{ range . }}<img src="{{ . }}" alt="">{{ end }}</div>
+{{- end }}
+<div class="content">
+  {{ .Content }}
+</div>
+{{- range .Params.blocks }}
+  {{ partial "blocks/block.html" (dict "name" . "page" $) }}
+{{- end }}

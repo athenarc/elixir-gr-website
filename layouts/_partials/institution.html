@@ -1,0 +1,2 @@
+{{- /* Institution name in the current language (Greek names in data/labels.yaml). */ -}}
+{{- if eq site.Language.Lang "el" }}{{ index hugo.Data.labels.institutions . | default . }}{{ else }}{{ . }}{{ end -}}

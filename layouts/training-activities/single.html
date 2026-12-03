@@ -1,0 +1,22 @@
+{{ define "main" }}
+<h1 id="page-title">{{ .Title }}</h1>
+<dl class="fields">
+  {{- if .Params.start }}
+  <dt>{{ i18n "date" }}</dt><dd>{{ partial "date-range.html" . }}</dd>
+  {{- end }}
+  {{- with .Params.location }}
+  <dt>{{ i18n "location" }}</dt><dd>{{ . }}</dd>
+  {{- end }}
+  {{- with .Params.institutions }}
+  <dt>{{ i18n "institution" }}</dt><dd>{{ range $i, $t := . }}{{ if $i }}<br>{{ end }}{{ partial "institution.html" $t }}{{ end }}</dd>
+  {{- end }}
+  {{- with .Params.categories }}
+  <dt>{{ i18n "category" }}</dt><dd>{{ delimit . ", " }}</dd>
+  {{- end }}
+  {{- with .Params.audience }}
+  <dt>{{ i18n "target_audience" }}</dt>
+  <dd>{{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ with index hugo.Data.labels.audience (string $a) }}{{ index . site.Language.Lang }}{{ else }}{{ $a }}{{ end }}{{ end }}</dd>
+  {{- end }}
+</dl>
+<div class="content">{{ .Content }}</div>
+{{ end }}

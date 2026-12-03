@@ -1,0 +1,39 @@
+# Interface text (English). Greek is in el.yaml with the same keys.
+menu_about: About
+menu_services: Services
+menu_pilot: Pilot Actions
+news: News
+more_news: More news
+read_more: Read more
+toggle_menu: Menu
+service_name: Service Name
+tool_name: Tool Name
+service_type: Type
+institution: Institution
+search_by_name: Search by Name
+filter_by_tag: Filter by Tag
+filter_by_institution: Filter by Institution
+any: "- Any -"
+no_results: No results found.
+field_description: Description
+url: URL
+tags: Tags
+link: Link
+scientific_representative: Scientific representative
+services_offered: Services currently offered
+date: Date
+location: Location
+category: Category
+target_audience: Target Audience
+event_type: Event Type
+offered_greek: Offered by Greek institutions
+offered_europe: Offered by ELIXIR Europe
+nothing_listed: There are no items to show.
+partners_universities: Universities
+partners_research: Research Centers
+partners_special: Technological Institutions
+partners_societies: Societies
+cofunded: Co-financed by Greece and the European Union
+not_found_title: Page not found
+not_found_text: The page you are looking for does not exist or has moved.
+back_home: Go to the home page

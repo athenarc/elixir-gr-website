@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <title>{{ .Permalink }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ (urls.Parse .Permalink).Path }}">
+</head>
+<body><a href="{{ (urls.Parse .Permalink).Path }}">{{ .Permalink }}</a></body>
+</html>

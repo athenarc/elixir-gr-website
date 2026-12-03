@@ -1,0 +1,39 @@
+# Greek menus (same structure as menus.en.yaml; pageRef paths are inside content/el).
+
+main:
+  - { name: Αρχική, pageRef: /, weight: 1 }
+  - { name: Σχετικά, pageRef: /about, weight: 2 }
+  - { name: Υπηρεσίες, pageRef: /services, weight: 3 }
+  - { name: HYPATIA, url: "https://hypatia.athenarc.gr", weight: 4 }
+  - { name: GALAXY, pageRef: /galaxy, weight: 5 }
+  - { name: Data management, pageRef: /data-management, weight: 6 }
+
+about:
+  - { name: Σχετικά με τον Κόμβο, pageRef: /about/the-node, weight: 1 }
+  - { name: Οργανισμός, pageRef: /about/organization, weight: 2 }
+  - { name: Συμμετέχοντες Φορείς, pageRef: /partners, weight: 3 }
+  - { name: Συνεργαζόμενοι Οργανισμοί, pageRef: /associated-organisations, weight: 4 }
+  - { name: Συμφωνητικά, pageRef: /about/agreement-documents, weight: 5 }
+  - { name: Επιστημονική Συμβουλευτική Επιτροπή (ΕΣΕ), pageRef: /about/sac, weight: 6 }
+
+services:
+  - { name: Υπολογιστικές Υπηρεσίες, pageRef: /compute, weight: 1 }
+  - { name: Υπηρεσίες Δεδομένων, pageRef: /data, weight: 2 }
+  - { name: Υπηρεσίες Εργαλείων, pageRef: /tools, weight: 3 }
+  - { name: Υπηρεσίες Προδιαγραφών / Διαλειτουργικότητας, pageRef: /standards, weight: 4 }
+  - { name: Υπηρεσίες Εκπαίδευσης, pageRef: /training, weight: 5, identifier: training }
+  - { name: Εκδηλώσεις, pageRef: /training/events, parent: training, weight: 1 }
+  - { name: Αρχείο Εκδηλώσεων, pageRef: /training/archive, parent: training, weight: 2 }
+  - { name: E-learning, pageRef: /training/e-learning, parent: training, weight: 3 }
+  - { name: Υλικό, pageRef: /training/materials, parent: training, weight: 4 }
+
+pilot:
+  - { name: Marine, url: "/el/pilot-actions/#marine", weight: 1 }
+  - { name: Metabolomics, url: "/el/pilot-actions/#metabolomics", weight: 2 }
+  - { name: NC-Biomarkers, url: "/el/pilot-actions/#biomarkers", weight: 3 }
+  - { name: Pathogens, url: "/el/pilot-actions/#pathogens", weight: 4 }
+
+partners_about:
+  - { name: Σχετικά με τον Κόμβο, pageRef: /about/the-node, weight: 1 }
+  - { name: Συμμετέχοντες Φορείς, pageRef: /partners, weight: 2 }
+  - { name: Συνεργαζόμενοι Οργανισμοί, pageRef: /associated-organisations, weight: 3 }

@@ -1,0 +1,25 @@
+{{- /* Left sidebar menu chosen by the page's "sidebar" front matter. */ -}}
+{{- $page := . -}}
+{{- $name := .Params.sidebar -}}
+{{- if eq $name "services_individual" }}{{ $name = "services" }}{{ end -}}
+{{- $titles := dict "about" "menu_about" "partners_about" "menu_about" "services" "menu_services" "pilot" "menu_pilot" -}}
+{{- with $name }}{{ with index site.Menus . -}}
+<nav class="sidebar-menu" aria-label="{{ i18n (index $titles $name) }}">
+  <h2>{{ i18n (index $titles $name) }}</h2>
+  <ul>
+    {{- range . }}
+      {{- $current := or ($page.IsMenuCurrent $name .) ($page.HasMenuCurrent $name .) }}
+    <li{{ if .HasChildren }} class="{{ if $current }}expanded{{ else }}collapsed{{ end }}"{{ end }}>
+      <a href="{{ .URL }}"{{ if $page.IsMenuCurrent $name . }} class="active"{{ end }}>{{ .Name }}</a>
+      {{- if and .HasChildren $current }}
+      <ul>
+        {{- range .Children }}
+        <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent $name . }} class="active"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}{{ end -}}

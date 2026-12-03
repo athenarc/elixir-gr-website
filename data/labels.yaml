@@ -1,0 +1,44 @@
+# Greek display names for values stored in English in the content front matter
+# (services, partners, training activities). A value missing here is shown as is.
+
+institutions:
+  '"ATHENA" Research and Innovation Centre': Ερευνητικό Κέντρο "Αθηνά"
+  Aristotle University of Thessaloniki: Αριστοτέλειο Πανεπιστήμιο Θεσσαλονίκης
+  Biomedical Research Foundation of the Academy of Athens: Ίδρυμα Ιατροβιολογικών Ερευνών της Ακαδημίας Αθηνών
+  Biomedical Sciences Research Center "Alexander Fleming": Ερευνητικό Κέντρο Βιοϊατρικών Επιστημών "Αλέξανδρος Φλέμιγκ"
+  Centre for Research & Technology Hellas: Εθνικό Κέντρο Έρευνας & Τεχνολογικής Ανάπτυξης
+  Democritus University of Thrace: Δημοκρίτειο Πανεπιστήμιο Θράκης
+  Foundation for Research and Technology Hellas: Ίδρυμα Τεχνολογίας και Έρευνας
+  Greek Research and Technology Network: Εθνικό Δίκτυο Έρευνας και Τεχνολογίας
+  Hellenic Bioinformatics: Ελληνική Βιοπληροφορική
+  Hellenic Center for Marine Research: Ελληνικό Κέντρο Θαλασσίων Ερευνών
+  Hellenic Pasteur Institute: Ελληνικό Ινστιτούτο Παστέρ
+  National Hellenic Research Foundation: Εθνικό Ίδρυμα Ερευνών
+  National Technical University of Athens: Εθνικό Μετσόβιο Πολυτεχνείο
+  The Hellenic Society for Computational Biology and Bioinformatics: Ελληνική Εταιρία Υπολογιστικής Βιολογίας και Βιοπληροφορικής
+  University of Athens: Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών
+  University of Crete: Πανεπιστήμιο Κρήτης
+  University of Ioannina: Πανεπιστήμιο Ιωαννίνων
+  University of Patras: Πανεπιστήμιο Πατρών
+  University of Thessaly: Πανεπιστήμιο Θεσσαλίας
+
+service_types:
+  Computational: { en: Computational, el: Υπολογιστική }
+  Data: { en: Data, el: Δεδομένων }
+  Interoperability/Standards: { en: Interoperability/Standards, el: Προδιαγραφών/Διαλειτουργικότητας }
+  Tools: { en: Tool, el: Εργαλείο }
+  Training: { en: Training, el: Εκπαίδευσης }
+
+# Training activities: "audience" numbers
+audience:
+  0: { en: Scientists, el: Επιστήμονες }
+  1: { en: PhD students, el: Υποψήφιους διδάκτορες }
+  2: { en: Undergraduate students, el: Προπτυχιακούς φοιτητές }
+  3: { en: Clinical professionals, el: Επαγγελματίες υγείας }
+
+# Partners: "institution_type" decides the group on the Partners pages
+partner_groups:
+  partners_universities: University
+  partners_research: Research Center
+  partners_special: Special Status1
+  partners_societies: Special Status2

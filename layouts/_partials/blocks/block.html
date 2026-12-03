@@ -1,0 +1,48 @@
+{{- /*
+  Listing blocks that pages can include with "blocks:" in their front matter
+  (they replace the old Drupal "Views" blocks).
+    partners_universities | partners_research | partners_special | partners_societies
+    training_upcoming[_europe] | training_archive[_europe]
+    elearning[_europe] | materials[_europe]
+*/ -}}
+{{- $name := .name -}}
+{{- if hasPrefix $name "partners_" }}
+  {{ partial "blocks/partners.html" (dict "group" (index hugo.Data.labels.partner_groups $name) "title" (i18n $name)) }}
+{{- else }}
+  {{- $europe := hasSuffix $name "_europe" }}
+  {{- $kind := strings.TrimSuffix "_europe" $name }}
+  {{- $type := "event" }}
+  {{- if eq $kind "elearning" }}{{ $type = "e-learning" }}{{ else if eq $kind "materials" }}{{ $type = "material" }}{{ end }}
+  {{- $items := slice }}
+  {{- range where (where site.RegularPages "Section" "training-activities") "Params.training_type" $type }}
+    {{- $inst := .Params.institutions | default slice }}
+    {{- $isEurope := in $inst "ELIXIR Europe" }}
+    {{- $isGreek := gt (len (complement (slice "ELIXIR Europe") $inst)) 0 }}
+    {{- $keep := cond $europe $isEurope $isGreek }}
+    {{- if and $keep (eq $type "event") .Params.start }}
+      {{- $upcoming := ge (time.AsTime .Params.start).Unix now.Unix }}
+      {{- $keep = cond (eq $kind "training_upcoming") $upcoming (not $upcoming) }}
+    {{- end }}
+    {{- if $keep }}{{ $items = $items | append . }}{{ end }}
+  {{- end }}
+  {{- if $items }}
+    {{- if eq $kind "training_archive" }}
+      {{- $items = sort $items "Params.start" "desc" }}
+    {{- else if eq $type "event" }}
+      {{- $items = sort $items "Params.start" "asc" }}
+    {{- else }}
+      {{- $items = sort $items "Date" "desc" }}
+    {{- end }}
+<section class="block training-block">
+  <h2 class="block-title">{{ i18n (cond $europe "offered_europe" "offered_greek") }}</h2>
+  <ul class="training-list">
+    {{- range $items }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- if .Params.start }} <span class="date">({{ partial "date-range.html" . }})</span>{{ end }}
+    </li>
+    {{- end }}
+  </ul>
+</section>
+  {{- end }}
+{{- end }}

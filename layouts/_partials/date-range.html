@@ -1,0 +1,7 @@
+{{- /* "14 December 2018 – 16 December 2018" from a page's start/end params (dates only). */ -}}
+{{- $start := time.AsTime .Params.start -}}
+{{- $start | time.Format ":date_long" -}}
+{{- with .Params.end -}}
+  {{- $end := time.AsTime . -}}
+  {{- if ne ($end.Format "2006-01-02") ($start.Format "2006-01-02") }} – {{ $end | time.Format ":date_long" }}{{ end -}}
+{{- end -}}

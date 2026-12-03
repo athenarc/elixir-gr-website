@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="partner-header">
+  {{- with .Params.logo }}<img class="partner-page-logo" src="{{ . }}" alt="">{{ end }}
+  <h1 id="page-title">{{ .Title }}</h1>
+</div>
+<dl class="fields">
+  {{- with .Params.link }}
+  <dt>{{ i18n "link" }}</dt><dd><a href="{{ . }}">{{ . }}</a></dd>
+  {{- end }}
+  {{- with .Params.representatives }}
+  <dt>{{ i18n "scientific_representative" }}</dt>
+  <dd>{{ range $i, $r := . }}{{ if $i }}<br>{{ end }}{{ with $r.url }}<a href="{{ . }}">{{ $r.name }}</a>{{ else }}{{ $r.name }}{{ end }}{{ end }}</dd>
+  {{- end }}
+</dl>
+<div class="content">{{ .Content }}</div>
+{{- with .Params.services_offered }}
+<h2>{{ i18n "services_offered" }}</h2>
+<div class="content">{{ . | safeHTML }}</div>
+{{- end }}
+{{ end }}

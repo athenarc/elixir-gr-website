@@ -1,0 +1,58 @@
+{{- /*
+  Services table (pages: /services, /compute, /data, /tools, /standards).
+  Front matter "service_type" limits the table to one type; without it all
+  services are listed with an extra Type column.
+*/ -}}
+{{ define "main" }}
+{{- $type := .Params.service_type }}
+{{- $all := where site.RegularPages "Section" "services" }}
+{{- $items := $all }}
+{{- with $type }}{{ $items = where $all "Params.service_type" "intersect" (slice .) }}{{ end }}
+{{- $tags := slice }}{{ $insts := slice }}
+{{- range $items }}
+  {{- range .Params.tags }}{{ $tags = $tags | append . }}{{ end }}
+  {{- range .Params.institutions }}{{ $insts = $insts | append . }}{{ end }}
+{{- end }}
+<h1 id="page-title">{{ .Title }}</h1>
+<div class="content">{{ .Content }}</div>
+
+<form class="service-filters" onsubmit="return false">
+  <label>{{ i18n "search_by_name" }}
+    <input type="search" data-filter="name">
+  </label>
+  <label>{{ i18n "filter_by_tag" }}
+    <select data-filter="tag">
+      <option value="">{{ i18n "any" }}</option>
+      {{- range $tags | uniq | sort }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+    </select>
+  </label>
+  <label>{{ i18n "filter_by_institution" }}
+    <select data-filter="institution">
+      <option value="">{{ i18n "any" }}</option>
+      {{- range $insts | uniq | sort }}<option value="{{ . }}">{{ partial "institution.html" . }}</option>{{ end }}
+    </select>
+  </label>
+</form>
+
+<table class="services-table">
+  <thead>
+    <tr>
+      <th>{{ i18n (cond (eq $type "Tools") "tool_name" "service_name") }}</th>
+      {{- if not $type }}<th>{{ i18n "service_type" }}</th>{{ end }}
+      <th>{{ i18n "institution" }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{- range sort $items "Title" }}
+    <tr data-name="{{ lower .Title }}" data-tags="{{ delimit (.Params.tags | default slice) "|" }}" data-institutions="{{ delimit (.Params.institutions | default slice) "|" }}">
+      <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+      {{- if not $type }}<td>{{ range $i, $t := .Params.service_type }}{{ if $i }}, {{ end }}{{ partial "service-type.html" $t }}{{ end }}</td>{{ end }}
+      <td>{{ range $i, $t := .Params.institutions }}{{ if $i }}<br>{{ end }}{{ partial "institution.html" $t }}{{ end }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+<p class="no-results"{{ if $items }} hidden{{ end }}>{{ i18n "no_results" }}</p>
+{{ end }}
+
+{{ define "scripts" }}<script src="/js/services-filter.js" defer></script>{{ end }}

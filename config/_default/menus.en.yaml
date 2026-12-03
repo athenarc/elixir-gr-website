@@ -1,0 +1,43 @@
+# English menus.
+#   main      top navigation bar
+#   about, services, pilot, partners_about   left sidebar menus; a page picks
+#             one with "sidebar: <name>" in its front matter.
+# pageRef points to a content page (path inside content/en); url to anything else.
+
+main:
+  - { name: Home, pageRef: /, weight: 1 }
+  - { name: About, pageRef: /about, weight: 2 }
+  - { name: Services, pageRef: /services, weight: 3 }
+  - { name: HYPATIA, url: "https://hypatia.athenarc.gr", weight: 4 }
+  - { name: GALAXY, pageRef: /galaxy, weight: 5 }
+  - { name: Data management, pageRef: /data-management, weight: 6 }
+
+about:
+  - { name: About the Node, pageRef: /about/the-node, weight: 1 }
+  - { name: Organization, pageRef: /about/organization, weight: 2 }
+  - { name: Partners, pageRef: /partners, weight: 3 }
+  - { name: Associated Organizations, pageRef: /associated-organisations, weight: 4 }
+  - { name: Scientific Advisory Committee (SAC), pageRef: /about/sac, weight: 5 }
+  - { name: Agreement documents, pageRef: /about/agreement-documents, weight: 6 }
+
+services:
+  - { name: Compute Services, pageRef: /compute, weight: 1 }
+  - { name: Data Services, pageRef: /data, weight: 2 }
+  - { name: Tools Services, pageRef: /tools, weight: 3 }
+  - { name: Standards/Interoperability Services, pageRef: /standards, weight: 4 }
+  - { name: Training Services, pageRef: /training, weight: 5, identifier: training }
+  - { name: Events, pageRef: /training/events, parent: training, weight: 1 }
+  - { name: Events Archive, pageRef: /training/archive, parent: training, weight: 2 }
+  - { name: E-learning, pageRef: /training/e-learning, parent: training, weight: 3 }
+  - { name: Materials, pageRef: /training/materials, parent: training, weight: 4 }
+
+pilot:
+  - { name: Marine, url: "/pilot-actions/#marine", weight: 1 }
+  - { name: Metabolomics, url: "/pilot-actions/#metabolomics", weight: 2 }
+  - { name: NC-Biomarkers, url: "/pilot-actions/#biomarkers", weight: 3 }
+  - { name: Pathogens, url: "/pilot-actions/#pathogens", weight: 4 }
+
+partners_about:
+  - { name: About the Node, pageRef: /about/the-node, weight: 1 }
+  - { name: Partners, pageRef: /partners, weight: 2 }
+  - { name: Associated Organizations, pageRef: /associated-organisations, weight: 3 }

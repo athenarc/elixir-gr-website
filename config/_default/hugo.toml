@@ -1,0 +1,44 @@
+# ELIXIR-GR website: Hugo configuration.
+# Menus are in menus.en.yaml / menus.el.yaml next to this file.
+
+baseURL = "https://elixir-greece.org/"
+title = "ELIXIR-GREECE"
+
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false   # English at /, Greek at /el/
+
+# No tags/categories pages, no RSS feeds.
+disableKinds = ["taxonomy", "term", "rss"]
+
+
+[languages.en]
+  contentDir = "content/en"
+  label = "English"
+  locale = "en"
+  weight = 1
+  title = "ELIXIR-GREECE"
+
+[languages.el]
+  contentDir = "content/el"
+  label = "Ελληνικά"
+  locale = "el"
+  weight = 2
+  title = "ELIXIR-GREECE"
+
+# Pages may contain HTML (carried over from the old site).
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Allow pages written as .html files (default Hugo policy blocks them).
+[security]
+  allowContent = ["! ^text/org$"]
+
+[params]
+  description = "ELIXIR-GR is the Greek National Node of the ESFRI European RI ELIXIR."
+  logo = "/images/logo.png"
+  favicon = "/sites/default/files/favicon.ico"
+  newsOnHome = 5
+
+# Refuse to build with a Hugo older than the templates need.
+[module.hugoVersion]
+  min = "0.156.0"

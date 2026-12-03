@@ -1,0 +1,13 @@
+{{- /* Latest news, shown in the right column of the home page. */ -}}
+{{- $news := where site.RegularPages "Section" "news" }}
+<section class="block news-box">
+  <h2 class="block-title">{{ i18n "news" }}</h2>
+  <ul>
+    {{- range first site.Params.newsOnHome $news.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+  {{- with site.GetPage "/news" }}
+  <p class="more-link"><a href="{{ .RelPermalink }}">{{ i18n "more_news" }} &raquo;</a></p>
+  {{- end }}
+</section>

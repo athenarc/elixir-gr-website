@@ -1,0 +1,15 @@
+{{- /* Partner logos + names of one institution type (see data/labels.yaml partner_groups). */ -}}
+{{- $items := where (where site.RegularPages "Section" "partners") "Params.institution_type" .group }}
+{{- with $items }}
+<section class="block partners-block">
+  <h2 class="block-title">{{ $.title }}</h2>
+  <div class="partner-grid">
+    {{- range .ByTitle }}
+    <a class="partner-card" href="{{ .RelPermalink }}">
+      {{- with .Params.logo }}<span class="partner-logo"><img src="{{ . }}" alt="" loading="lazy"></span>{{ end }}
+      <span class="partner-name">{{ .Title }}</span>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

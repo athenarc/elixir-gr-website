@@ -1,0 +1,14 @@
+# Old Drupal archives: contain password hashes and database credentials.
+# Never commit them and never put them on the web server.
+*.sql
+*.sql.gz
+*.tgz
+*.tar.gz
+
+# Hugo build output and caches
+/public/
+/resources/
+.hugo_build.lock
+
+# OS / editor noise
+.DS_Store

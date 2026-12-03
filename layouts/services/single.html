@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1 id="page-title">{{ .Title }}</h1>
+<div class="content">{{ .Content }}</div>
+<dl class="fields">
+  {{- with .Params.service_url }}
+  <dt>{{ i18n "url" }}</dt><dd><a href="{{ . }}">{{ . }}</a></dd>
+  {{- end }}
+  {{- with .Params.service_type }}
+  <dt>{{ i18n "service_type" }}</dt><dd>{{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ partial "service-type.html" $t }}{{ end }}</dd>
+  {{- end }}
+  {{- with .Params.institutions }}
+  <dt>{{ i18n "institution" }}</dt><dd>{{ range $i, $t := . }}{{ if $i }}<br>{{ end }}{{ partial "institution.html" $t }}{{ end }}</dd>
+  {{- end }}
+  {{- with .Params.tags }}
+  <dt>{{ i18n "tags" }}</dt><dd>{{ delimit . ", " }}</dd>
+  {{- end }}
+</dl>
+{{ end }}
